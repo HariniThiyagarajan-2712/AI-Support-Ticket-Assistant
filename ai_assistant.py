@@ -14,8 +14,12 @@ from ticket_functions import (
 )
 
 load_dotenv(Path(__file__).with_name(".env"))
+import streamlit as st
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+api_key = os.getenv("GEMINI_API_KEY") or st.secrets["GEMINI_API_KEY"]
+client = genai.Client(api_key=api_key)
+
+
 
 MODEL = "gemini-3.5-flash-lite"
 
